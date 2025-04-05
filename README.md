@@ -1,70 +1,80 @@
-# Getting Started with Create React App
+# Smart Traffic Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A multi-agent system for smart traffic management in Seattle, developed for the SeattleData AI & Security Speed Hackathon.
 
-## Available Scripts
+![Seattle Map Mosaic](public/seattle_map.png)
 
-In the project directory, you can run:
+## Project Overview
 
-### `npm start`
+This project addresses urban traffic congestion by developing a multi-agent system where AI-powered traffic lights, smart vehicles, and infrastructure collaborate to manage real-time traffic, reducing congestion and improving emergency vehicle response times.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Current Implementation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Road network extraction from Seattle map image
+- Intersection detection and traffic light placement
+- Basic traffic light control (alternating red/green)
+- Infrastructure identification around road networks
 
-### `npm test`
+### Future Enhancements
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Vehicle simulation with autonomous agents moving along roads
+- Traffic density analysis and congestion detection
+- AI-based traffic light optimization using reinforcement learning
+- Emergency vehicle priority routing
+- Dynamic toll pricing based on congestion levels
+- Vehicle-to-Infrastructure (V2I) communication simulation
+- Real-time traffic data integration
+- Predictive traffic flow modeling
 
-### `npm run build`
+## Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Clone the repository
+2. Navigate to the project directory
+3. Install dependencies:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Usage
 
-### `npm run eject`
+To run the application locally:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This will start the development server and open the application in your default web browser at [http://localhost:3000](http://localhost:3000).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Controls
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- **Tile Size**: Adjust the size of the mosaic tiles
+- **Road Brightness Threshold**: Adjust the threshold for road detection
+- **Contrast Enhancement**: Adjust the contrast level of the image
 
-## Learn More
+## Technical Architecture
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The system uses a multi-agent approach where:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Traffic lights act as independent agents that can sense nearby traffic
+- Vehicles are autonomous agents that navigate the road network
+- Infrastructure elements provide support services to the traffic system
+- A central coordination system optimizes overall traffic flow
 
-### Code Splitting
+## Impact
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This smart traffic management system aims to reduce congestion, decrease commute times, lower emissions, and improve emergency response times in urban environments.
 
-### Analyzing the Bundle Size
+## Technologies Used
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- React.js
+- HTML5 Canvas for image processing
+- JavaScript for agent logic
 
-### Making a Progressive Web App
+## Hackathon Context
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+This project was developed for the SeattleData AI & Security Speed Hackathon, which challenged participants to design and develop AI-powered multi-agent systems that can tackle real-world problems. The specific challenge was to create a multi-agent system for smart traffic management.
 
-### Advanced Configuration
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT
