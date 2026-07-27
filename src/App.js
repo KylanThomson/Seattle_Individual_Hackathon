@@ -1,6 +1,10 @@
 import "./App.css";
 import React, { useState, useEffect } from "react";
 
+// Edge length in pixels of the square mosaic viewport. The source map is scaled
+// to fit this, which also caps how many tiles are generated.
+const MOSAIC_SIZE = 800;
+
 function App() {
   const [tiles, setTiles] = useState([]);
   const imagePath = "/seattle_map.png"; // Path to the image in public folder
@@ -11,8 +15,11 @@ function App() {
   const [error, setError] = useState(null); // Error state
 
   useEffect(() => {
+    // Ignore results from a load that a newer control change has superseded.
+    let cancelled = false;
     const roadColorThreshold = [roadThreshold, roadThreshold, roadThreshold]; // RGB threshold for road color
-    const createImageTiles = async () => {
+
+    const createImageTiles = () => {
       setLoading(true);
       setError(null);
 
@@ -20,36 +27,30 @@ function App() {
         console.log("Loading image from:", imagePath);
         const image = new window.Image();
         image.crossOrigin = "Anonymous"; // Try to avoid CORS issues
-        image.src = imagePath;
 
         image.onload = () => {
+          if (cancelled) return;
           console.log("Image loaded successfully, dimensions:", image.width, "x", image.height);
           try {
-            // Create canvas for the original image
+            // Scale the whole map down to the mosaic viewport instead of cropping
+            // to its top-left corner, so the full city stays visible.
             const canvas = document.createElement("canvas");
-            canvas.width = image.width;
-            canvas.height = image.height;
-            const context = canvas.getContext("2d");
-            context.drawImage(image, 0, 0);
+            canvas.width = MOSAIC_SIZE;
+            canvas.height = MOSAIC_SIZE;
+            // getImageData is called once per tile, so opt into the read-optimised backing store.
+            const context = canvas.getContext("2d", { willReadFrequently: true });
+            context.drawImage(image, 0, 0, image.width, image.height, 0, 0, MOSAIC_SIZE, MOSAIC_SIZE);
 
             // Apply contrast enhancement
             const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
             enhanceContrast(imageData.data, contrastLevel);
             context.putImageData(imageData, 0, 0);
 
-            // Limit the maximum number of tiles to prevent stack overflow
-            const maxDimension = 800;
-            const effectiveWidth = Math.min(image.width, maxDimension);
-            const effectiveHeight = Math.min(image.height, maxDimension);
-            console.log("Processing tiles with dimensions:", effectiveWidth, "x", effectiveHeight);
+            console.log("Processing tiles with dimensions:", MOSAIC_SIZE, "x", MOSAIC_SIZE);
 
             const tilesData = [];
-            // Limit the number of tiles to prevent performance issues
-            for (let y = 0; y < effectiveHeight; y += tileSize) {
-              for (let x = 0; x < effectiveWidth; x += tileSize) {
-                // Skip if we're outside the image bounds
-                if (x >= image.width || y >= image.height) continue;
-
+            for (let y = 0; y < MOSAIC_SIZE; y += tileSize) {
+              for (let x = 0; x < MOSAIC_SIZE; x += tileSize) {
                 try {
                   const tileData = context.getImageData(x, y, tileSize, tileSize).data;
                   const averageColor = getAverageColor(tileData);
@@ -67,10 +68,12 @@ function App() {
               }
             }
             console.log("Generated", tilesData.length, "tiles");
+            if (cancelled) return;
             setTiles(tilesData);
             setLoading(false);
           } catch (err) {
             console.error("Error processing image:", err);
+            if (cancelled) return;
             setError("Error processing image: " + err.message);
             setLoading(false);
           }
@@ -78,9 +81,13 @@ function App() {
 
         image.onerror = (err) => {
           console.error("Error loading image:", err);
+          if (cancelled) return;
           setError("Error loading image. Please check the console for details.");
           setLoading(false);
         };
+
+        // Assign src last so the handlers are attached before a cached image resolves.
+        image.src = imagePath;
       } catch (err) {
         console.error("Error in createImageTiles:", err);
         setError("Error creating tiles: " + err.message);
@@ -89,6 +96,10 @@ function App() {
     };
 
     createImageTiles();
+
+    return () => {
+      cancelled = true;
+    };
   }, [imagePath, tileSize, roadThreshold, contrastLevel]);
 
   return (
@@ -112,8 +123,8 @@ function App() {
             className="mosaic-container"
             style={{
               position: "relative",
-              width: "800px",
-              height: "800px",
+              width: `${MOSAIC_SIZE}px`,
+              height: `${MOSAIC_SIZE}px`,
               overflow: "hidden",
               margin: "20px auto",
               border: "1px solid #444",

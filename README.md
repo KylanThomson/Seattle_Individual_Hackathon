@@ -28,13 +28,17 @@ This project addresses urban traffic congestion by developing a multi-agent syst
 
 ## Installation
 
+Requires Node.js 18 or newer (developed against Node 22).
+
 1. Clone the repository
 2. Navigate to the project directory
 3. Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
+
+Use `npm install` instead if you intend to update the lockfile.
 
 ## Usage
 
@@ -45,6 +49,13 @@ npm start
 ```
 
 This will start the development server and open the application in your default web browser at [http://localhost:3000](http://localhost:3000).
+
+Other scripts:
+
+```bash
+npm test          # run the test suite
+npm run build     # produce an optimized production build in build/
+```
 
 ### Controls
 

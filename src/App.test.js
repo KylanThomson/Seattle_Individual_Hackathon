@@ -1,8 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the mosaic heading', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /seattle map mosaic/i })).toBeInTheDocument();
+});
+
+test('renders the mosaic controls', () => {
+  render(<App />);
+  expect(screen.getByLabelText(/tile size/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/road brightness threshold/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/contrast enhancement/i)).toBeInTheDocument();
 });
